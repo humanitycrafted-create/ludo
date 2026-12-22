@@ -1,0 +1,24 @@
+# ─────────────────────────────────────────────────────────────
+#  LE PETIT DRESSEUR DE DRAGON — tous les réglages du film
+#  Après une modification :   ./faire_film.sh
+#  (seul ce qui a besoin d'être recalculé est recalculé)
+# ─────────────────────────────────────────────────────────────
+
+# Textes : ajoutés au montage. Les changer prend environ une minute.
+titre          = "Le petit dresseur de dragon"
+texte_de_fin   = "Bravo champion !"
+
+# Cheveux : "châtain", "blond", "brun", "noir", "roux"
+#           ou une couleur précise, par exemple "#6b4226".
+# Oblige à recalculer les images où le garçon est visible.
+couleur_cheveux = "châtain"
+
+# Film
+duree_secondes = 30
+images_par_seconde = 30
+largeur = 1080
+hauteur = 1920
+
+# Calcul des images 3D
+echelle_rendu = 0.667   # 0.667 = calcul en 720x1280, agrandi ensuite en 1080x1920
+echantillons  = 10      # plus haut = plus propre mais plus lent

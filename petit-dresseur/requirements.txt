@@ -1,0 +1,6 @@
+bpy==5.3.1
+ImageIO==2.39.0
+numpy==2.5.5
+pillow==13.0.0
+scikit-image==0.26.0
+scipy==1.18.1

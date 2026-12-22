@@ -15,7 +15,8 @@ def police(t):
 
 def composer(txt, lmax):
     """Coupe en lignes équilibrées et choisit la plus grande taille qui tient dans la zone sûre."""
-    mots = txt.split(); best = None
+    import re
+    mots = re.sub(r'\s+([!?:;»])', '\u00a0\\1', txt).split(' '); mots = [m for m in mots if m]; best = None      # la ponctuation reste collée au mot
     for nl in (1, 2, 3):
         if nl > len(mots): break
         from itertools import combinations
@@ -78,7 +79,7 @@ def finir(i):
     if t < 5: a = a ** (1 - .10 * lisse(t, 2.5, 4.5))
     yy, xx = np.mgrid[:H, :W]; v = ((xx / W - .5) ** 2 * 1.1 + (yy / H - .5) ** 2 * .9); a = a * (1 - .42 * v[..., None])
     g = np.random.default_rng(i).normal(0, 1, (H // 2, W // 2)); a = a + np.kron(g, np.ones((2, 2)))[..., None] * .0045                                                 # grain très léger, évite les bandes dans le ciel
-    for txt, cl, d, f, y in ((C['titre'], 't', 1.1, 4.5, .085), (C['texte_de_fin'], 'f', 28.15, 99, .105)):
+    for txt, cl, d, f, y in ((C['titre'], 't', 1.1, 4.5, .085), (C['texte_de_fin'], 'f', 28.15, 99, .075)):
         if d <= t < f + .4: c = texte(txt, cl, (t - d) * DUR / 30, float(lisse(t, f, f + .38)), int(H * y)); a = a * (1 - c[..., 3:]) + c[..., :3] * c[..., 3:] if False else a * (1 - c[..., 3:]) + c[..., :3]
     a = a * lisse(t, -.05, .55) if t < .6 else a; a = a * (1 - lisse(t, 29.72, 30.02))
     return (np.clip(a, 0, 1) * 255 + .5).astype(np.uint8)

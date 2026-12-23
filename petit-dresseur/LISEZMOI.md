@@ -19,11 +19,11 @@ Film fini : `sortie/le_petit_dresseur_de_dragon.mp4`
 
 | Modification | Ce qui est recalculé |
 |---|---|
-| titre, texte de fin | le montage seulement, si le dossier `images/` est encore là |
-| couleur des cheveux | toutes les images où le garçon apparaît (750 sur 900) |
+| titre, texte de fin | le montage seulement (environ 5 min) |
+| couleur des cheveux | toutes les images où le garçon apparaît (750 sur 900, environ 6 h sur 4 cœurs) |
 | durée, format, qualité | toutes les images |
 
-Les 900 images intermédiaires (`images/`, environ 2 Go) ne sont pas dans le dépôt Git : sur une copie neuve, le premier lancement les recalcule toutes.
+Les 900 images intermédiaires (`images/`, environ 3,5 Go) ne sont pas dans le dépôt Git. Une version compacte sans texte (`sortie/images_sans_texte.mp4`) y est : elle évite de tout recalculer quand on ne change que les textes.
 Le calcul peut être coupé à tout moment : relancer la même commande reprend à la première image manquante.
 
 ## Organisation

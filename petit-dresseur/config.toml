@@ -4,7 +4,7 @@
 #  (seul ce qui a besoin d'être recalculé est recalculé)
 # ─────────────────────────────────────────────────────────────
 
-# Textes : ajoutés au montage. Les changer prend environ une minute.
+# Textes : ajoutés au montage. Les changer prend environ 5 minutes (sans recalculer la 3D).
 titre          = "Le petit dresseur de dragon"
 texte_de_fin   = "Bravo champion !"
 

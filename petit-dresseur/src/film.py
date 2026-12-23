@@ -21,6 +21,16 @@ if os.path.exists(J):
     for f in vieux: os.remove(f'{IMG}/{f}')
 json.dump(voulu, open(J, 'w'), indent=1)
 
+# l'archive (film sans texte, dans le dépôt) remplace les images absentes des plans dont les réglages n'ont pas changé
+AR = RAC + '/sortie/images_sans_texte.mp4'; AJ = RAC + '/sortie/images_sans_texte.json'
+if os.path.exists(AR) and os.path.exists(AJ):
+    ok = json.load(open(AJ)); vides = {i for p, (x, y) in bornes.items() if ok.get(p) == voulu[p] for i in range(x, y) if not os.path.exists(nom(i))}
+    if vides:
+        print(f'{len(vides)} images reprises de l\'archive', flush=True); tmp = IMG + '/_archive'; os.makedirs(tmp, exist_ok=True)
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', AR, '-start_number', '0', '-pix_fmt', 'rgb24', tmp + '/%05d.png'], check=True)
+        for f in os.listdir(tmp): (os.replace if int(f[:5]) in vides else lambda x, _: os.remove(x))(f'{tmp}/{f}', f'{IMG}/{f}')
+        os.rmdir(tmp)
+
 lots = []
 for p, (x, y) in bornes.items():
     F = [i for i in range(x, y) if not os.path.exists(nom(i))]; lots += [(p, F[k:k + LOT]) for k in range(0, len(F), LOT)]
@@ -41,4 +51,6 @@ if a.images_seulement: sys.exit()
 if not os.path.exists(RAC + '/sortie/bande_son.wav') or os.path.getmtime(RAC + '/sortie/bande_son.wav') < os.path.getmtime(SRC + '/son.py') or subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', RAC + '/sortie/bande_son.wav'], capture_output=True, text=True).stdout.strip()[:5] != f"{C['duree_secondes']:.3f}"[:5]:
     subprocess.run([sys.executable, SRC + '/son.py'], check=True)
 subprocess.run([sys.executable, SRC + '/montage.py'], check=True)
+if not os.path.exists(AJ) or json.load(open(AJ)) != voulu:
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', str(C['images_par_seconde']), '-start_number', '0', '-i', IMG + '/%05d.png', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-pix_fmt', 'yuv444p', AR], check=True); json.dump(voulu, open(AJ, 'w'), indent=1)
 print(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,r_frame_rate,channels,duration', '-of', 'compact', RAC + '/sortie/le_petit_dresseur_de_dragon.mp4'], capture_output=True, text=True).stdout)

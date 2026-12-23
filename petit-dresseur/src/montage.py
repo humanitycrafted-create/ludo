@@ -91,7 +91,7 @@ if __name__ == '__main__':
     abs_ = [i for i in range(N) if not os.path.exists(f'{IMG}/{i:05d}.png')]
     if abs_: sys.exit(f'il manque {len(abs_)} images, par exemple {abs_[:5]} : relancer le rendu')
     os.makedirs(RAC + '/sortie', exist_ok=True); out = RAC + '/sortie/le_petit_dresseur_de_dragon.mp4'
-    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', RAC + '/sortie/bande_son.wav', '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-t', str(DUR), '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', RAC + '/sortie/bande_son.wav', '-af', 'loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-t', str(DUR), '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     with Pool(4) as p:
         for k, im in enumerate(p.imap(finir, range(N), chunksize=4)):
             ff.stdin.write(im.tobytes())
